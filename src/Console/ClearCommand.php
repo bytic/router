@@ -12,7 +12,7 @@ use Symfony\Component\Filesystem\Filesystem;
  */
 class ClearCommand extends Command
 {
-    protected function configure()
+    protected function configure(): void
     {
         parent::configure();
         $this->setName('router:clear');

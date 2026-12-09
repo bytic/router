@@ -37,6 +37,7 @@ $router = new Router(new ClosureLoader(), function () {
 $url = $router->generate('article', ['id' => 42]);
 ```
 
-The compatibility workflow tests matching Symfony component versions in an
-isolated installation. Some optional ByTIC integrations may have narrower
-Symfony version constraints of their own.
+The optional cache and clear console commands support Symfony Console 5 through
+8 with a compatible version of ByTIC Console. The compatibility workflow tests
+matching Symfony component versions in an isolated installation. Some other
+optional ByTIC integrations may have narrower Symfony version constraints.

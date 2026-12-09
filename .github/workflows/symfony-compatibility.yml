@@ -29,7 +29,7 @@ jobs:
       - name: Install Symfony dependencies
         working-directory: tests/compatibility
         run: |
-          composer require --no-update "symfony/config:${{ matrix.symfony }}" "symfony/http-foundation:${{ matrix.symfony }}" "symfony/routing:${{ matrix.symfony }}"
+          composer require --no-update "symfony/config:${{ matrix.symfony }}" "symfony/console:${{ matrix.symfony }}" "symfony/http-foundation:${{ matrix.symfony }}" "symfony/routing:${{ matrix.symfony }}"
           composer update --no-interaction --prefer-dist --no-progress
       - name: Test Symfony integration
         run: tests/compatibility/vendor/bin/phpunit --no-configuration --bootstrap tests/compatibility/vendor/autoload.php tests/compatibility/SymfonyCompatibilityTest.php

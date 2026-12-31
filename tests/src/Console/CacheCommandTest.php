@@ -27,8 +27,10 @@ class CacheCommandTest extends AbstractTest
         $serviceProvider->register();
 
         $applicationConsole = new \Symfony\Component\Console\Application();
-        $applicationConsole->add(new ClearCommand());
-        $applicationConsole->add(new CacheCommand());
+        // Symfony 8 has addCommand() instead of add()
+        $add = method_exists($applicationConsole, 'addCommand') ? 'addCommand' : 'add';
+        $applicationConsole->$add(new ClearCommand());
+        $applicationConsole->$add(new CacheCommand());
         $command = $applicationConsole->get('router:cache');
 
         $commandTester = new CommandTester($command);

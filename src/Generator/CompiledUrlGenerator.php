@@ -25,8 +25,8 @@ class CompiledUrlGenerator extends \Symfony\Component\Routing\Generator\Compiled
     public function __construct(
         array $compiledRoutes,
         RequestContext $context,
-        LoggerInterface $logger = null,
-        string $defaultLocale = null
+        ?LoggerInterface $logger = null,
+        ?string $defaultLocale = null
     ) {
         parent::__construct($compiledRoutes, $context, $logger, $defaultLocale);
         $this->compiledRoutes = $compiledRoutes;

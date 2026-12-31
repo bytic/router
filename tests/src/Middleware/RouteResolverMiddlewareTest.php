@@ -24,9 +24,13 @@ class RouteResolverMiddlewareTest extends AbstractTest
 {
     public function testProcess()
     {
-        $request = Request::create('/test');
+        if (!class_exists(PsrRequest::class)) {
+            self::markTestSkipped('This version of bytic/http does not provide PsrRequest.');
+        }
+
+        $request = new PsrRequest(Request::create('/test'));
         $router =\Mockery::mock(Router::class);
-        $router->shouldReceive('matchRequest')->with($request);
+        $router->shouldReceive('matchRequest')->with($request->getSymfonyRequest())->andReturn([]);
         $router->shouldReceive('setContext');
 
         $dispatcher = new Dispatcher(
@@ -126,7 +130,7 @@ class RouteResolverMiddlewareTest extends AbstractTest
         $request = \Mockery::mock(ServerRequestInterface::class);
         $request->shouldReceive('getUri')->andReturn($uri);
         $request->shouldReceive('getMethod')->andReturn('GET');
-        $request->shouldReceive('getCookieParams', 'getServerParams', 'getAttributes')->andReturn([]);
+        $request->shouldReceive('getCookieParams', 'getServerParams', 'getAttributes', 'getQueryParams')->andReturn([]);
         $request->shouldReceive('getBody')->never();
         $request->shouldReceive('getHeaders')->andReturn(['Host' => ['example.com']]);
         $request->shouldReceive('withAttribute')->with('id', '7')->andReturnSelf();

@@ -33,11 +33,11 @@ class Router extends \Symfony\Component\Routing\Router
      * @inheritdoc
      */
     public function __construct(
-        LoaderInterface $loader = null,
+        ?LoaderInterface $loader = null,
         $resource = null,
         array $options = [],
-        RequestContext $context = null,
-        LoggerInterface $logger = null
+        ?RequestContext $context = null,
+        ?LoggerInterface $logger = null
     ) {
         $loader = $loader ?: new ClosureLoader();
         $options['generator_class'] = isset($options['generator_class']) ? $options['generator_class'] : CompiledUrlGenerator::class;

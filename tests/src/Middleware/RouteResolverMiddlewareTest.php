@@ -29,7 +29,7 @@ class RouteResolverMiddlewareTest extends AbstractTest
         }
 
         $request = new PsrRequest(Request::create('/test'));
-        $router =\Mockery::mock(Router::class);
+        $router = \Mockery::mock(Router::class);
         $router->shouldReceive('matchRequest')->with($request->getSymfonyRequest())->andReturn([]);
         $router->shouldReceive('setContext');
 
@@ -67,7 +67,7 @@ class RouteResolverMiddlewareTest extends AbstractTest
         $router->getRoutes()->add('article', new Route('/articles/{id}', ['controller' => 'articles'], [], [], '', [], ['POST']));
 
         $response = \Mockery::mock(ResponseInterface::class);
-        $handler = new class($response) implements RequestHandlerInterface {
+        $handler = new class ($response) implements RequestHandlerInterface {
             public $request;
             private $response;
 

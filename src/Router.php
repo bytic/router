@@ -41,7 +41,7 @@ class Router extends \Symfony\Component\Routing\Router
     ) {
         $loader = $loader ?: new ClosureLoader();
         $options['generator_class'] = isset($options['generator_class']) ? $options['generator_class'] : CompiledUrlGenerator::class;
-//        $options['generator_base_class'] = isset($options['generator_base_class']) ? $options['generator_base_class'] : UrlGenerator::class;
+        //        $options['generator_base_class'] = isset($options['generator_base_class']) ? $options['generator_base_class'] : UrlGenerator::class;
         $context = $context ?: new RequestContext();
         return parent::__construct($loader, $resource, $options, $context, $logger);
     }
